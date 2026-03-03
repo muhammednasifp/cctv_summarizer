@@ -1,0 +1,117 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Project | Enterprise Surveillance Intelligence</title>
+    <link rel="stylesheet" href="{% static 'summarizer/style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo-icon">
+                    <i class="fas fa-shield-halved"></i>
+                </div>
+                <h1>MINI<span>PROJECT</span></h1>
+            </div>
+
+            <nav class="side-nav">
+                <div class="nav-item active"><i class="fas fa-chart-line"></i> Dashboard</div>
+                <div class="nav-item"><i class="fas fa-folder-open"></i> Archive</div>
+                <div class="nav-item"><i class="fas fa-sliders"></i> Configuration</div>
+            </nav>
+
+            <div class="system-health">
+                <span class="health-label">System Load</span>
+                <div class="health-bar">
+                    <div class="health-fill" id="system-load-bar"></div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-workspace">
+            <header class="top-nav">
+                <div class="page-title">Surveillance Intelligence Dashboard</div>
+                <div class="header-actions">
+                    <i class="fas fa-bell action-icon"></i>
+                    <i class="fas fa-user-circle action-icon"></i>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <!-- Initial Action Section -->
+                <section id="action-view" class="hero-upload glass-panel">
+                    <div id="drop-zone" class="upload-card">
+                        <i class="fas fa-cloud-arrow-up upload-icon"></i>
+                        <h2>Analyze New Feed</h2>
+                        <p>Drag and drop CCTV footage or click to upload for neural processing.</p>
+                        <button class="btn-primary" id="select-btn">Select Video Source</button>
+                    </div>
+                    <input type="file" id="file-input" hidden accept="video/*">
+
+                    <div class="log-panel">
+                        <div class="panel-header">
+                            <h3>Intelligence Feed</h3>
+                        </div>
+                        <div class="terminal" id="terminal-logs">
+                            <div class="log-entry"><span>[SYS]</span> Core engine ready.</div>
+                            <div class="log-entry"><span>[SYS]</span> Secure link initialized...</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Processing State Overlay -->
+                <section id="processing-view" class="processing-overlay glass-panel hidden">
+                    <div class="spinner"></div>
+                    <h2>Neural Network Analysis In-Progress</h2>
+                    <p>Extracting high-value segments and metadata...</p>
+
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-bar"></div>
+                        </div>
+                        <div class="time-mono" id="timer">00:00:00</div>
+                    </div>
+                </section>
+
+                <!-- Results/Analytics Layout -->
+                <section id="results-view" class="results-grid hidden">
+                    <div class="video-container">
+                        <div class="video-box glass-panel">
+                            <div class="video-label">Direct Feed</div>
+                            <video id="original-video" controls></video>
+                        </div>
+                        <div class="video-box glass-panel">
+                            <div class="video-label primary">AI Summary</div>
+                            <video id="summarized-video" controls></video>
+                        </div>
+                    </div>
+
+                    <div class="timeline-panel glass-panel">
+                        <div class="panel-header">
+                            <h3>Event Intelligence</h3>
+                            <button class="btn-primary" id="download-btn"
+                                style="margin: 0; padding: 0.5rem 1rem;">Export Report</button>
+                        </div>
+                        <div class="event-list" id="event-timeline">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="{% static 'summarizer/app.js' %}?v=1.2"></script>
+</body>
+
+</html>
